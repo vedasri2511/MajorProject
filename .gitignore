@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+build/
+
+# Python
+__pycache__/
+*/__pycache__/
+*/*/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+*.egg-info/
+
+# Environment variables & secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Databases & local state
+*.db
+*.sqlite
+*.sqlite3
+ai_obs.db
+
+# Kafka binaries & runtime logs
+kafka/
+kafka_*/
+kafka.tgz
+*.tgz
+*.tar.gz
+kraft-logs/
+
+# Container volumes & local storage
+prometheus_data/
+grafana_data/
+postgres_data/
+redis_data/
+
+# IDE & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+*.log

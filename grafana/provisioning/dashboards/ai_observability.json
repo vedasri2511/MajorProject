@@ -1,0 +1,237 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 1,
+  "links": [],
+  "liveNow": true,
+  "panels": [
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 },
+      "id": 100,
+      "title": "AI Platform Health & Executive KPIs",
+      "type": "row"
+    },
+    {
+      "id": 1,
+      "gridPos": { "h": 5, "w": 6, "x": 0, "y": 1 },
+      "title": "AI Composite Health Score",
+      "type": "gauge",
+      "targets": [
+        {
+          "expr": "ai_health_score",
+          "legendFormat": "Health Score",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "max": 100,
+          "unit": "percent",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "red", "value": null },
+              { "color": "orange", "value": 60 },
+              { "color": "green", "value": 85 }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "gridPos": { "h": 5, "w": 6, "x": 6, "y": 1 },
+      "title": "Total AI Requests",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "sum(ai_requests_total)",
+          "legendFormat": "Total Requests",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "gridPos": { "h": 5, "w": 6, "x": 12, "y": 1 },
+      "title": "Total Token Spend ($ USD)",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "sum(ai_cost_total_usd)",
+          "legendFormat": "Total Spend",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "gridPos": { "h": 5, "w": 6, "x": 18, "y": 1 },
+      "title": "Active Critical Alerts",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "sum(ai_active_alerts_total{severity=\"CRITICAL\"})",
+          "legendFormat": "Critical Alerts",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "steps": [
+              { "color": "green", "value": 0 },
+              { "color": "red", "value": 1 }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 6 },
+      "id": 101,
+      "title": "AI Inference Telemetry",
+      "type": "row"
+    },
+    {
+      "id": 5,
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 7 },
+      "title": "AI Request Latencies (P50, P90, P99)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.99, sum(rate(ai_request_duration_seconds_bucket[1m])) by (le))",
+          "legendFormat": "P99 Latency (s)",
+          "refId": "P99"
+        },
+        {
+          "expr": "histogram_quantile(0.90, sum(rate(ai_request_duration_seconds_bucket[1m])) by (le))",
+          "legendFormat": "P90 Latency (s)",
+          "refId": "P90"
+        },
+        {
+          "expr": "histogram_quantile(0.50, sum(rate(ai_request_duration_seconds_bucket[1m])) by (le))",
+          "legendFormat": "P50 Latency (s)",
+          "refId": "P50"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 7 },
+      "title": "Token Throughput (Tokens / sec)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "sum(rate(ai_tokens_total{type=\"prompt\"}[1m])) by (model)",
+          "legendFormat": "{{model}} - Prompt Tokens/s",
+          "refId": "PromptTokens"
+        },
+        {
+          "expr": "sum(rate(ai_tokens_total{type=\"completion\"}[1m])) by (model)",
+          "legendFormat": "{{model}} - Completion Tokens/s",
+          "refId": "CompletionTokens"
+        }
+      ]
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 15 },
+      "id": 102,
+      "title": "Infrastructure Telemetry",
+      "type": "row"
+    },
+    {
+      "id": 7,
+      "gridPos": { "h": 7, "w": 8, "x": 0, "y": 16 },
+      "title": "GPU Utilization (%)",
+      "type": "gauge",
+      "targets": [
+        {
+          "expr": "system_gpu_usage_ratio * 100",
+          "legendFormat": "GPU Load",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "max": 100,
+          "unit": "percent"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "gridPos": { "h": 7, "w": 8, "x": 8, "y": 16 },
+      "title": "Host CPU Utilization (%)",
+      "type": "gauge",
+      "targets": [
+        {
+          "expr": "system_cpu_usage_ratio * 100",
+          "legendFormat": "CPU Load",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "max": 100,
+          "unit": "percent"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "gridPos": { "h": 7, "w": 8, "x": 16, "y": 16 },
+      "title": "Host Memory Usage (%)",
+      "type": "gauge",
+      "targets": [
+        {
+          "expr": "system_memory_usage_ratio * 100",
+          "legendFormat": "Memory",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "max": 100,
+          "unit": "percent"
+        }
+      }
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 38,
+  "style": "dark",
+  "tags": ["ai", "observability", "llm", "infrastructure"],
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": ["5s", "10s", "30s", "1m"]
+  },
+  "timezone": "browser",
+  "title": "AI Infrastructure Observability Hub",
+  "version": 1
+}
